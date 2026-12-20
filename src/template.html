@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23EE352E'/%3E%3Ctext x='32' y='45' font-family='Arial Narrow,Arial' font-weight='700' font-size='42' text-anchor='middle' fill='%23fff'%3E2%3C/text%3E%3C/svg%3E">
+<title>LAST LOCAL — Times Square–42 St</title>
+<style>
+/*__FONTS__*/
+:root{
+  --bg:#05070a; --ink:#f4efe6; --dim:#a8a49b; --faint:#6e6b65;
+  --amber:#f2c078; --amber-2:#ffdc9f; --red:#ee352e; --green:#4fae7a; --blue:#5b95d6;
+  --line:rgba(244,239,230,.16); --line-2:rgba(244,239,230,.08);
+  --glass:rgba(8,11,15,.66); --glass-2:rgba(8,11,15,.84);
+  --fd:"Barlow Condensed","Arial Narrow","Helvetica Neue",sans-serif;
+  --fb:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  --fm:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs:"Playfair Display",Georgia,"Songti SC",serif;
+  --sat: env(safe-area-inset-top,0px); --sab: env(safe-area-inset-bottom,0px);
+  --sal: env(safe-area-inset-left,0px); --sar: env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#app{position:fixed;inset:0;overflow:hidden;background:#000}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.hidden{display:none!important}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--amber);color:#111}
+
+/* ---------- route bullets ---------- */
+.b{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;font:700 13px/1 var(--fd);letter-spacing:0;color:#fff;background:#666;flex:none;vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.b.lg{width:27px;height:27px;font-size:16px}
+.b.sm{width:17px;height:17px;font-size:10.5px}
+.b123{background:#EE352E}.b7{background:#B933AD}
+.bnqrw{background:#FCCC0A;color:#111}.bs{background:#808183}
+.bace{background:#0039A6}.bl{background:#A7A9AC;color:#111}
+
+/* ---------- loading ---------- */
+#loading{position:absolute;inset:0;z-index:90;background:radial-gradient(120% 90% at 50% 40%,#11161c 0%,#05070a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:28px}
+#loading .load-k{font:500 11px/1 var(--fm);letter-spacing:.34em;color:var(--amber);text-transform:uppercase}
+#loading .load-t{font:600 clamp(34px,7vw,72px)/.95 var(--fd);letter-spacing:.02em;text-transform:uppercase}
+#loading .load-s{font:400 13px/1.7 var(--fb);color:var(--dim);max-width:420px}
+#loading .load-bar{width:min(320px,64vw);height:2px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+#loading .load-bar i{position:absolute;left:0;top:0;bottom:0;width:36%;background:linear-gradient(90deg,transparent,var(--amber),transparent);animation:loadslide 1.25s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes loadslide{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+#loading .load-p{font:500 11px/1 var(--fm);letter-spacing:.14em;color:var(--faint);min-height:14px}
+
+/* ---------- main menu ---------- */
+#menu{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:space-between;padding:calc(22px + var(--sat)) calc(clamp(20px,4.6vw,72px) + var(--sar)) calc(26px + var(--sab)) calc(clamp(20px,4.6vw,72px) + var(--sal));background:
+  linear-gradient(90deg,rgba(3,5,8,.9) 0%,rgba(3,5,8,.62) 28%,rgba(3,5,8,.08) 62%,rgba(3,5,8,.34) 100%),
+  linear-gradient(0deg,rgba(3,5,8,.9) 0%,rgba(3,5,8,.25) 38%,rgba(3,5,8,0) 62%,rgba(3,5,8,.42) 100%)}
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:16px;font:500 11px/1 var(--fm);letter-spacing:.22em;color:rgba(244,239,230,.72);text-transform:uppercase}
+.m-top .lft{display:flex;align-items:center;gap:14px}
+.m-top .dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.m-top .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.m-mid{flex:1;display:flex;align-items:flex-end;pointer-events:none}
+.m-title{max-width:940px}
+.m-kicker{display:flex;align-items:center;gap:12px;margin-bottom:14px;font:500 12px/1 var(--fm);letter-spacing:.28em;color:var(--amber);text-transform:uppercase}
+.m-kicker i{display:block;width:34px;height:1px;background:var(--amber);opacity:.7}
+.m-title h1{margin:0;font:700 clamp(72px,13.4vw,196px)/.8 var(--fd);letter-spacing:-.012em;text-transform:uppercase;text-shadow:0 22px 60px rgba(0,0,0,.65)}
+.m-title h1 em{font-style:italic;font-weight:600;color:var(--amber);letter-spacing:0}
+.m-sub{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;color:rgba(244,239,230,.82);font-size:14px;line-height:1.65;max-width:640px}
+.m-sub p{margin:0}
+.m-sub .cn{color:var(--dim);font-size:13px;max-width:400px}
+.m-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.m-enter{display:flex;flex-direction:column;gap:14px;pointer-events:auto}
+.m-enter .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-primary{position:relative;display:inline-flex;align-items:center;gap:14px;padding:15px 26px 15px 30px;background:var(--amber);color:#14100a;font:600 16px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;border-radius:2px;transition:transform .2s ease,background .2s ease;box-shadow:0 14px 40px rgba(242,192,120,.16)}
+.btn-primary:hover{background:var(--amber-2);transform:translateY(-1px)}
+.btn-primary svg{width:16px;height:16px}
+.btn-primary:active{transform:translateY(0)}
+.quality{display:inline-flex;border:1px solid var(--line);background:rgba(6,9,12,.5);padding:3px;border-radius:3px;backdrop-filter:blur(8px)}
+.quality button{padding:8px 12px;font:500 11px/1 var(--fm);letter-spacing:.08em;color:var(--dim);border-radius:2px;white-space:nowrap}
+.quality button.on{background:rgba(242,192,120,.16);color:var(--amber)}
+.m-note{font:400 11px/1.6 var(--fm);color:rgba(244,239,230,.52);letter-spacing:.05em}
+.m-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right;max-width:300px;pointer-events:none}
+.m-side .big{font:italic 500 21px/1.25 var(--fs);color:rgba(244,239,230,.9)}
+.m-side .small{font:400 12px/1.6 var(--fb);color:rgba(244,239,230,.55)}
+.m-bullets{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:4px}
+
+/* ---------- HUD ---------- */
+#hud{position:absolute;inset:0;z-index:20;pointer-events:none}
+.hud-card{background:var(--glass);border:1px solid var(--line-2);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.hud-tl{position:absolute;left:calc(18px + var(--sal));top:calc(16px + var(--sat));display:flex;flex-direction:column;gap:8px;max-width:min(360px,52vw)}
+.loc{display:inline-flex;align-items:center;gap:10px;padding:9px 12px 9px 11px;border-radius:3px;pointer-events:none}
+.loc .pin{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(79,174,122,.8);flex:none}
+.loc .txt{font:600 14px/1 var(--fd);letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
+.loc .meta{font:400 10px/1 var(--fm);color:var(--dim);letter-spacing:.06em;white-space:nowrap;padding-left:10px;border-left:1px solid var(--line)}
+.station-bullets{display:flex;gap:4px;align-items:center;padding-left:4px;flex-wrap:wrap}
+.station-bullets .name{font:500 10px/1 var(--fm);letter-spacing:.16em;color:rgba(244,239,230,.7);margin-left:5px;text-transform:uppercase}
+.hud-tr{position:absolute;right:calc(18px + var(--sar));top:calc(16px + var(--sat));display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+.obj{width:min(292px,64vw);padding:12px 14px 12px;border-radius:3px}
+.obj .k{display:flex;justify-content:space-between;align-items:center;font:500 10px/1 var(--fm);letter-spacing:.2em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+.obj .k span:last-child{color:var(--faint);letter-spacing:.1em}
+.obj .t{font:500 15.5px/1.45 var(--fb);color:var(--ink)}
+.obj .sub{font:400 11.5px/1.55 var(--fb);color:var(--dim);margin-top:4px}
+.pips{display:flex;gap:5px;margin-top:11px}
+.pips i{height:2px;flex:1;background:rgba(255,255,255,.13);transition:background .4s ease}
+.pips i.on{background:var(--amber)}
+.icon-btn{pointer-events:auto;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:3px;color:var(--ink);transition:background .2s}
+.icon-btn:hover{background:rgba(255,255,255,.08)}
+.icon-btn svg{width:17px;height:17px}
+.hud-bl{position:absolute;left:calc(18px + var(--sal));bottom:calc(18px + var(--sab));display:flex;flex-direction:column;gap:8px;max-width:min(430px,72vw)}
+.wallet{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:3px;align-self:flex-start}
+.wallet .lbl{font:500 9.5px/1 var(--fm);letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.wallet .amt{font:600 19px/1 var(--fd);letter-spacing:.04em;color:var(--amber)}
+.wallet .inv{display:flex;gap:5px;flex-wrap:wrap;padding-left:10px;border-left:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid var(--line);border-radius:2px;font:500 10px/1 var(--fm);letter-spacing:.05em;color:rgba(244,239,230,.82);background:rgba(255,255,255,.03);white-space:nowrap}
+.chip.ticket{border-color:rgba(242,192,120,.45);color:var(--amber);background:rgba(242,192,120,.08)}
+.chip .n{color:var(--amber);font-weight:600}
+.hud-br{position:absolute;right:calc(18px + var(--sar));bottom:calc(18px + var(--sab));display:flex;align-items:center;gap:14px;font:400 10.5px/1.4 var(--fm);color:rgba(244,239,230,.5);letter-spacing:.03em;text-align:right}
+.hud-br b{color:rgba(244,239,230,.78);font-weight:500}
+#crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:rgba(255,255,255,.68);box-shadow:0 0 0 1px rgba(0,0,0,.28),0 0 10px rgba(255,255,255,.25);opacity:.72;transition:transform .2s,background .2s}
+#crosshair.hot{transform:scale(1.75);background:var(--amber);box-shadow:0 0 12px rgba(242,192,120,.75)}
+#prompt{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 15px 8px 9px;border-radius:3px;background:rgba(6,9,12,.78);border:1px solid rgba(242,192,120,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap;max-width:88vw}
+#prompt .key{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 7px;background:var(--amber);color:#16110a;font:700 13px/1 var(--fm);border-radius:2px}
+#prompt .pt{font:500 14px/1.2 var(--fb);color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+#prompt .ps{font:400 11px/1.2 var(--fb);color:var(--dim);margin-left:2px}
+#subtitle{position:absolute;left:50%;bottom:9.5%;transform:translateX(-50%);max-width:min(790px,90vw);padding:11px 22px 12px;text-align:center;background:linear-gradient(90deg,transparent,rgba(4,6,9,.78) 14%,rgba(4,6,9,.78) 86%,transparent);border-radius:2px}
+#subtitle .en{font:500 16px/1.45 var(--fb);letter-spacing:.01em;color:#f6f1e8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#subtitle .zh{font:400 12px/1.5 var(--fb);color:rgba(244,239,230,.62);margin-top:3px}
+#toasts{position:absolute;left:calc(18px + var(--sal));top:calc(112px + var(--sat));display:flex;flex-direction:column;gap:8px;max-width:min(370px,80vw)}
+.toast{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;background:rgba(6,9,12,.82);border:1px solid var(--line);border-left:2px solid var(--amber);border-radius:2px;backdrop-filter:blur(12px);animation:toastin .35s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
+.toast.out{animation:toastout .35s ease both}
+.toast .tk{font:500 9.5px/1.7 var(--fm);letter-spacing:.16em;color:var(--amber);text-transform:uppercase;white-space:nowrap;padding-top:1px}
+.toast .tt{font:400 13px/1.5 var(--fb);color:var(--ink)}
+.toast .tt small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
+@keyframes toastin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes toastout{to{opacity:0;transform:translateX(-8px)}}
+#fade{position:absolute;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;transition:opacity .55s ease}
+#fade.on{opacity:1;pointer-events:auto}
+#fade.white{background:#e9e2d4}
+
+/* ---------- mobile controls ---------- */
+#touch-ui{display:none}
+body.touch #touch-ui{display:block}
+body.touch .hud-br{display:none}
+body.touch #crosshair{width:4px;height:4px;margin:-2px 0 0 -2px}
+#joy{position:absolute;left:calc(22px + var(--sal));bottom:calc(24px + var(--sab));width:120px;height:120px;border-radius:50%;background:rgba(8,11,15,.42);border:1px solid rgba(244,239,230,.2);backdrop-filter:blur(8px);pointer-events:auto;touch-action:none}
+#joy:before{content:"";position:absolute;inset:22px;border-radius:50%;border:1px dashed rgba(244,239,230,.12)}
+#joyKnob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(244,239,230,.86);box-shadow:0 4px 18px rgba(0,0,0,.45);transition:background .15s}
+#joy.active #joyKnob{background:var(--amber)}
+.tbtns{position:absolute;right:calc(20px + var(--sar));bottom:calc(24px + var(--sab));display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+.tbtn{pointer-events:auto;width:62px;height:62px;border-radius:50%;background:rgba(8,11,15,.55);border:1px solid rgba(244,239,230,.26);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;font:600 11px/1 var(--fd);letter-spacing:.1em;color:var(--ink);touch-action:none}
+.tbtn small{font:500 7.5px/1 var(--fm);letter-spacing:.12em;color:var(--dim)}
+.tbtn.use{width:74px;height:74px;background:rgba(242,192,120,.92);color:#18120a;border-color:transparent}
+.tbtn.use small{color:rgba(24,18,10,.65)}
+.tbtn.use.off{opacity:.35}
+.tbtn.on{border-color:var(--amber);color:var(--amber)}
+body.touch .hud-bl{bottom:calc(158px + var(--sab))}
+body.touch #toasts{top:calc(104px + var(--sat));bottom:auto}
+body.touch #prompt{bottom:calc(160px + var(--sab))}
+body.touch #subtitle{bottom:calc(24px + var(--sab));max-width:92vw;padding:8px 14px}
+body.touch #subtitle .en{font-size:13.5px}
+body.touch #subtitle .zh{font-size:11px}
+body.touch .hud-tl{top:calc(10px + var(--sat));left:calc(10px + var(--sal))}
+body.touch .hud-tr{top:calc(10px + var(--sat));right:calc(10px + var(--sar))}
+body.touch .loc .meta{display:none}
+body.touch .station-bullets .name{display:none}
+body.touch .obj{padding:9px 11px}
+body.touch .obj .t{font-size:13px}
+body.touch .obj .sub{display:none}
+body.touch .hud-br{display:none}
+
+/* ---------- overlays / modals ---------- */
+.overlay{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:calc(20px + var(--sat)) calc(18px + var(--sar)) calc(20px + var(--sab)) calc(18px + var(--sal));background:rgba(3,5,8,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet{width:min(560px,100%);max-height:88vh;overflow:auto;background:rgba(9,12,16,.94);border:1px solid var(--line);border-radius:4px;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:sheetin .32s cubic-bezier(.2,.8,.2,1) both;scrollbar-width:thin}
+@keyframes sheetin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sheet-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 22px 16px;border-bottom:1px solid var(--line-2)}
+.sheet-h .k{font:500 10px/1 var(--fm);letter-spacing:.22em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+.sheet-h h2{margin:0;font:600 30px/1 var(--fd);letter-spacing:.03em;text-transform:uppercase}
+.sheet-h p{margin:7px 0 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.sheet-b{padding:16px 22px 22px}
+.x-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--dim);flex:none}
+.x-btn:hover{color:var(--ink);border-color:rgba(244,239,230,.4)}
+.x-btn svg{width:14px;height:14px}
+.shop-row{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+.shop-row:last-child{border-bottom:0}
+.shop-ico{width:38px;height:38px;border-radius:3px;background:rgba(255,255,255,.05);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font:600 15px/1 var(--fd);color:var(--amber);flex:none;letter-spacing:.02em}
+.shop-info{flex:1;min-width:0}
+.shop-info .nm{font:500 14px/1.3 var(--fb);color:var(--ink)}
+.shop-info .ds{font:400 11.5px/1.5 var(--fb);color:var(--dim);margin-top:2px}
+.shop-price{font:600 17px/1 var(--fd);color:var(--amber);letter-spacing:.03em;min-width:58px;text-align:right}
+.buy-btn{padding:9px 14px;border:1px solid rgba(242,192,120,.5);border-radius:2px;font:600 11px/1 var(--fm);letter-spacing:.1em;color:var(--amber);text-transform:uppercase;transition:all .18s;min-width:70px;text-align:center}
+.buy-btn:hover{background:var(--amber);color:#15100a}
+.buy-btn:disabled{opacity:.28;border-color:var(--line);color:var(--dim);cursor:not-allowed;background:none}
+.shop-row.owned .buy-btn{border-color:rgba(244,239,230,.25);color:var(--ink)}
+.sheet-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-top:1px solid var(--line-2);font:500 11px/1.4 var(--fm);color:var(--dim);letter-spacing:.04em}
+.sheet-f b{color:var(--amber);font-weight:600}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:1px solid var(--line);border-radius:2px;font:600 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:all .18s;background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(244,239,230,.45);background:rgba(255,255,255,.06)}
+.tvm-opt{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.tvm-opt:last-child{border-bottom:0}
+.tvm-opt .ball{width:28px;height:28px;border-radius:50%;flex:none;border:1px solid rgba(91,149,214,.55);display:flex;align-items:center;justify-content:center;color:#8bb9eb;background:rgba(0,57,166,.25)}
+.tvm-opt .ball svg{width:14px;height:14px}
+.tvm-opt .nm{font:500 14px/1.35 var(--fb)}
+.tvm-opt .ds{font:400 11.5px/1.5 var(--fb);color:var(--dim);margin-top:2px}
+.tvm-opt .pr{font:600 19px/1 var(--fd);color:#a9cdf5;margin-left:auto;text-align:right;white-space:nowrap}
+.tvm-opt .pr small{display:block;font:400 10px/1.4 var(--fm);color:var(--faint);text-align:right;letter-spacing:.05em}
+.card-being{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px dashed rgba(242,192,120,.45);border-radius:3px;background:rgba(242,192,120,.06);margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--amber-2)}
+
+/* pause */
+#pause .sheet{width:min(640px,100%)}
+.touch-hint{display:none;font-size:13px;line-height:1.7;color:var(--dim);margin:2px 0 16px;padding:10px 12px;border:1px solid var(--line-2);border-radius:3px;background:rgba(255,255,255,.03)}
+body.touch .touch-hint{display:block}
+.ctl-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;margin:4px 0 18px}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;color:var(--dim)}
+.ctl b{display:inline-flex;gap:4px}
+.ctl kbd{font:600 10px/1 var(--fm);padding:4px 6px;border:1px solid var(--line);border-radius:2px;color:var(--ink);background:rgba(255,255,255,.04);letter-spacing:.04em}
+.pause-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line-2)}
+.qual-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qual-row .lbl{font:500 10px/1 var(--fm);letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-right:2px}
+
+/* ending */
+#ending{z-index:75;background:radial-gradient(120% 90% at 50% 20%,#1b1713 0%,#07090c 58%,#030507 100%);display:block;overflow:auto;padding:0}
+.end-wrap{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:calc(26px + var(--sat)) calc(clamp(20px,5vw,70px) + var(--sar)) calc(26px + var(--sab)) calc(clamp(20px,5vw,70px) + var(--sal));background:linear-gradient(180deg,rgba(255,220,160,.05),transparent 30%)}
+.end-top{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--fm);letter-spacing:.2em;color:var(--amber);text-transform:uppercase}
+.end-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34px 0}
+.end-main .k{display:flex;align-items:center;gap:12px;font:500 11px/1 var(--fm);letter-spacing:.26em;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
+.end-main h2{margin:0;font:700 clamp(56px,10.5vw,150px)/.84 var(--fd);letter-spacing:-.01em;text-transform:uppercase}
+.end-main h2 em{font-style:italic;font-weight:600;color:var(--amber)}
+.end-main .sub{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;margin-top:24px;max-width:860px}
+.end-main .sub p{margin:0;font-size:14px;line-height:1.75;color:var(--dim);max-width:420px}
+.end-quote{font:italic 500 19px/1.45 var(--fs);color:rgba(244,239,230,.9);max-width:420px}
+.end-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0;max-width:880px}
+.end-stat{background:#090c10;padding:16px 18px 15px}
+.end-stat .k{font:500 9.5px/1 var(--fm);letter-spacing:.18em;color:var(--faint);text-transform:uppercase;margin-bottom:8px}
+.end-stat .v{font:600 28px/1 var(--fd);letter-spacing:.02em;color:var(--ink)}
+.end-stat .v small{font:500 12px/1 var(--fm);color:var(--dim);letter-spacing:.04em;margin-left:3px}
+.end-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line-2)}
+.end-bot .actions{display:flex;gap:10px;flex-wrap:wrap}
+.end-bot .fine{font:400 11px/1.6 var(--fm);color:var(--faint);letter-spacing:.04em;max-width:360px}
+
+
+@media (max-height:520px){
+  .sheet{max-height:92vh}
+  .sheet-h{padding:13px 16px 10px}
+  .sheet-h h2{font-size:25px}
+  .sheet-h p{display:none}
+  .sheet-b{padding:9px 16px 11px}
+  .sheet-f{padding:10px 16px}
+  .sheet-f .btn-ghost{padding:8px 12px}
+  .tvm-opt{padding:8px 0;gap:10px}
+  .tvm-opt .nm{font-size:13px}
+  .tvm-opt .pr{font-size:17px}
+  .shop-row{padding:7px 0;gap:10px}
+  .shop-ico{width:32px;height:32px;font-size:13px}
+  .shop-info .ds{display:none}
+  body.touch .ctl-grid{display:none}
+  body.touch .ctl:nth-of-type(1){display:none}
+  #pause .sheet-b .ctl{display:none}
+  #pause .sheet-b{border-bottom:0}
+}
+
+/* responsive */
+@media (max-width:900px){
+  .ctl-grid{grid-template-columns:1fr}
+  .end-stats{grid-template-columns:repeat(2,1fr)}
+  .m-side{display:none}
+  .m-title h1{font-size:clamp(64px,16vw,120px)}
+  .hud-br{display:none}
+}
+@media (max-width:620px){
+  .m-top .hide-s{display:none}
+  .m-title h1{font-size:clamp(58px,17.5vw,92px)}
+  .m-sub .cn{display:none}
+  .m-sub{font-size:12.5px;margin-top:14px}
+  .m-kicker{font-size:10px;letter-spacing:.2em}
+  .m-note{font-size:10px}
+  .obj{width:min(238px,60vw)}
+  .hud-bl{bottom:calc(14px + var(--sab))}
+  .end-stat{padding:12px 12px}
+  .end-stat .v{font-size:23px}
+  #toasts{bottom:calc(84px + var(--sab))}
+}
+@media (max-height:520px){
+  .m-title h1{font-size:clamp(48px,12vh,84px)}
+  .m-sub{display:none}
+  .m-kicker{margin-bottom:8px}
+  .m-enter{gap:8px}
+  .btn-primary{padding:11px 20px}
+  .end-main{padding:14px 0}
+  .end-main h2{font-size:clamp(42px,9.5vh,84px)}
+  .end-main .sub{margin-top:12px}
+  .end-stats{margin-top:14px}
+  .end-stat{padding:9px 12px}
+  .end-stat .v{font-size:20px}
+  .end-quote{font-size:15px}
+}
+@media (orientation:portrait) and (max-width:900px){
+  .m-bot{align-items:flex-start}
+  .m-side{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" aria-label="Times Square 42nd Street subway station 3D scene"></canvas>
+
+  <!-- ============ LOADING ============ -->
+  <div id="loading">
+    <div class="load-k">MTA Archive 042 · Manhattan</div>
+    <div class="load-t">Times Square<br>— 42 St</div>
+    <div class="load-bar"><i></i></div>
+    <div class="load-p" id="load-msg">正在点亮站台灯光…</div>
+    <div class="load-s">正在生成瓷砖、马赛克、钢制列车与雨夜街口。首次加载约需数秒。</div>
+  </div>
+
+  <!-- ============ MENU ============ -->
+  <div id="menu" class="hidden">
+    <div class="m-top">
+      <div class="lft"><span class="dot"></span><span>MTA / Archive 042</span><span class="hide-s" style="opacity:.45">Subway · Manhattan</span></div>
+      <div class="rule"></div>
+      <div>23:47 EST · 61°F · Rain</div>
+    </div>
+    <div class="m-mid">
+      <div class="m-title">
+        <div class="m-kicker"><i></i>Times Square–42nd Street Station · An Interactive Night Study</div>
+        <h1>Last<br><em>Local</em></h1>
+        <div class="m-sub">
+          <p>末班车前的最后十七分钟。雨夜的时报广场地下，瓷砖、钢轨与五十年的回声仍在呼吸。<br>买一张单程票，穿过闸机，赶上那班开往上城的 2 号线。</p>
+          <p class="cn">第一人称步行模拟。没有任务清单式喧嚣，只有一座真实运转的地铁站：可交互的售票机、报摊、闸机，以及一班真的会到站、开门、载你离开的 R142 列车。</p>
+        </div>
+      </div>
+    </div>
+    <div class="m-bot">
+      <div class="m-enter">
+        <div class="row">
+          <button class="btn-primary" id="btn-enter"><span>进入车站 · Enter Station</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="quality" id="menu-quality" role="group" aria-label="画质">
+            <button data-q="cinematic">电影级</button><button data-q="balanced">均衡</button><button data-q="performance">性能</button>
+          </div>
+        </div>
+        <div class="m-note">建议佩戴耳机 · 支持键鼠与触屏 · 点击后开启空间声音与模拟广播</div>
+      </div>
+      <div class="m-side">
+        <div class="m-bullets">
+          <span class="b b123">1</span><span class="b b123">2</span><span class="b b123">3</span><span class="b b7">7</span><span class="b bnqrw">N</span><span class="b bnqrw">Q</span><span class="b bnqrw">R</span><span class="b bnqrw">W</span><span class="b bs">S</span>
+        </div>
+        <div class="big">“The city never sleeps.<br>But the last local waits for no one.”</div>
+        <div class="small">1, 2, 3 · 7 · N Q R W · S — 与 42 St–Port Authority 的 A C E 付费区连通</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div class="hud-tl">
+      <div class="loc hud-card">
+        <span class="pin"></span><span class="txt" id="hud-location">Unpaid Hall · Fare Control</span>
+        <span class="meta" id="hud-time">11:47 PM</span>
+      </div>
+      <div class="station-bullets">
+        <span class="b sm b123">1</span><span class="b sm b123">2</span><span class="b sm b123">3</span><span class="b sm b7">7</span><span class="b sm bnqrw">N</span><span class="b sm bnqrw">Q</span><span class="b sm bnqrw">R</span><span class="b sm bnqrw">W</span><span class="b sm bs">S</span>
+        <span class="name">Times Sq–42 St</span>
+      </div>
+    </div>
+
+    <div class="hud-tr">
+      <div class="obj hud-card">
+        <div class="k"><span id="obj-kicker">Night Commute</span><span id="obj-count">01 / 04</span></div>
+        <div class="t" id="obj-title">在自动售票机购买单程票</div>
+        <div class="sub" id="obj-sub">Single Ride · $2.90 · 售票机在大厅南侧</div>
+        <div class="pips" id="obj-pips"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <button class="icon-btn hud-card" id="btn-pause" aria-label="暂停">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+    </div>
+
+    <div class="hud-bl">
+      <div class="wallet hud-card">
+        <span class="lbl">Cash</span><span class="amt" id="hud-money">$12.00</span>
+        <div class="inv" id="hud-inv"></div>
+      </div>
+    </div>
+
+    <div class="hud-br">
+      <span><b>WASD</b> 移动 · <b>Shift</b> 快走 · <b>E</b> 互动 · <b>M</b> 静音</span>
+    </div>
+
+    <div id="crosshair"></div>
+
+    <div id="prompt" class="hidden">
+      <span class="key" id="prompt-key">E</span>
+      <div><span class="pt" id="prompt-text"></span><span class="ps" id="prompt-sub"></span></div>
+    </div>
+
+    <div id="toasts"></div>
+
+    <div id="subtitle" class="hidden">
+      <div class="en" id="sub-en"></div>
+      <div class="zh" id="sub-zh"></div>
+    </div>
+
+    <div id="touch-ui">
+      <div id="joy"><div id="joyKnob"></div></div>
+      <div class="tbtns">
+        <button class="tbtn" id="tbtn-run">快走<small>RUN</small></button>
+        <button class="tbtn use off" id="tbtn-use">互动<small>USE</small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PAUSE ============ -->
+  <div id="pause" class="overlay hidden">
+    <div class="sheet">
+      <div class="sheet-h">
+        <div><div class="k">Service Advisory</div><h2>Paused · 暂停</h2><p>列车与站台会等你。调整画质或灵敏度后继续夜游。</p></div>
+        <button class="x-btn" id="btn-resume-x" aria-label="继续"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="sheet-b">
+        <div class="touch-hint">左侧摇杆移动 · 在画面空白处滑动环视 · 右下角「互动」键使用物品、购票与刷卡</div>
+        <div class="ctl-grid">
+          <div class="ctl"><span>移动</span><b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></b></div>
+          <div class="ctl"><span>环视 / 转向</span><b><kbd>鼠标</kbd></b></div>
+          <div class="ctl"><span>互动</span><b><kbd>E</kbd></b></div>
+          <div class="ctl"><span>快走</span><b><kbd>Shift</kbd></b></div>
+          <div class="ctl"><span>静音</span><b><kbd>M</kbd></b></div>
+          <div class="ctl"><span>暂停 / 释放鼠标</span><b><kbd>Esc</kbd></b></div>
+        </div>
+        <div class="ctl"><span>镜头灵敏度 <span id="sens-val" style="color:var(--amber)">1.0×</span></span><input id="sens" type="range" min="0.45" max="2.2" step="0.05" value="1" style="accent-color:var(--amber);width:190px"></div>
+        <div class="ctl" style="margin-top:8px"><span>画质预设</span>
+          <div class="quality" id="pause-quality">
+            <button data-q="cinematic">电影级</button><button data-q="balanced">均衡</button><button data-q="performance">性能</button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-f">
+        <span>Times Sq–42 St · 11:47 PM</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn-ghost" id="btn-restart">重新开始</button>
+          <button class="btn-primary" style="padding:11px 18px;font-size:14px" id="btn-resume">继续 · Resume</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL (SHOP / TVM) ============ -->
+  <div id="modal" class="overlay hidden">
+    <div class="sheet" id="modal-sheet"></div>
+  </div>
+
+  <!-- ============ ENDING ============ -->
+  <div id="ending" class="overlay hidden">
+    <div class="end-wrap">
+      <div class="end-top">
+        <div>MTA · 2 Local · Uptown &amp; The Bronx</div>
+        <div>Arrived · 11:58 PM</div>
+      </div>
+      <div class="end-main">
+        <div class="k"><span class="b sm b123">2</span> Next Stop · 34th Street–Penn Station</div>
+        <h2>You made<br>the <em>last local.</em></h2>
+        <div class="sub">
+          <p>车门在身后合拢，站台的灯被隧道一寸寸吞没。钢轮压过接缝，车厢轻轻摇晃——上城的灯正等着你。</p>
+          <div class="end-quote">“New York is a hundred thousand people<br>going home at the same time.”</div>
+        </div>
+        <div class="end-stats">
+          <div class="end-stat"><div class="k">Fare Paid 票价</div><div class="v" id="end-fare">$2.90</div></div>
+          <div class="end-stat"><div class="k">Mementos 失物</div><div class="v" id="end-mem">0<small>/ 3</small></div></div>
+          <div class="end-stat"><div class="k">On Board 随身</div><div class="v" id="end-kit" style="font-size:22px">—</div></div>
+          <div class="end-stat"><div class="k">Time 用时</div><div class="v" id="end-time">00:00</div></div>
+        </div>
+      </div>
+      <div class="end-bot">
+        <div class="actions">
+          <button class="btn-primary" id="btn-again">再坐一程 · Ride Again</button>
+          <button class="btn-ghost" id="btn-stay">留在站台继续探索</button>
+        </div>
+        <div class="fine">All signage, mosaics, rolling stock and timetables are artist's reconstructions inspired by Times Square–42nd Street. No real-time service information.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fade"></div>
+</div>
+
+
+<script type="module">
+/*__APP__*/
+</script>
+</body>
+</html>

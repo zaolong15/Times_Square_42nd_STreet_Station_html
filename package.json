@@ -1,0 +1,16 @@
+{
+  "name": "last-local-times-square",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LAST LOCAL — a first-person Three.js walk through Times Square–42nd Street station, bundled into one offline HTML file.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 build.py",
+    "serve": "python3 -m http.server 8080",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
+}
